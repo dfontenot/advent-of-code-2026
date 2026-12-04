@@ -4,4 +4,4 @@
 
 (deftest line-reducer-test
   (testing "line-reducer callback"
-    (is (= (reduce line-reducer (hash-map) ["1" "2" "1" "3"]) {1 2, 2 1, 3, 1}))))
+    (is (= (reduce line-reducer {} ["1" "2" "1" "3"]) {1 2, 2 1, 3, 1}))))
