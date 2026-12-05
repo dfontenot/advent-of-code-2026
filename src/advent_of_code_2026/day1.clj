@@ -1,4 +1,4 @@
-(ns advent-of-code-2026.core
+(ns advent-of-code-2026.day1
   (:gen-class)
   (:require
    [clojure.java.io :as io]
