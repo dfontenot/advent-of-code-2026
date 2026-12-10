@@ -5,13 +5,11 @@
 
 (defn run-state
   [data]
-  ; TODO: replace the integer based looping and get usage
-  (loop [state (cycle ["r", "o", "y", "g", "b", "v"]) idx 0 answer 0]
-    (if (< idx (count data))
-      (let [next-waypoint (get data idx)
-            ; NOTE: calling rest on the infinite seq to force an advancement if the next instruction happens to already be at the head
-            dist (count (take-while #(not= % next-waypoint) (rest state))) dist (inc dist)]
-        (recur (drop dist state) (inc idx) (+ answer dist))) answer)))
+  (loop [state (cycle ["r" "o" "y" "g" "b" "v"]) input data answer 0]
+    (let [next-waypoint (first input) rst (rest input)]
+      (if (nil? next-waypoint) answer
+          (let [dist (count (take-while #(not= % next-waypoint) (rest state))) dist (inc dist)]
+            (recur (drop dist state) rst (+ answer dist)))))))
 
 (defn solution [program-data] (run-state (split (trim-newline program-data) #"")))
 
