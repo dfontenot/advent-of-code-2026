@@ -5,7 +5,7 @@
   (:import [java.util Base64]))
 
 (def data-file (io/resource "day1.txt"))
-(def example-data-file (io/resource "day1_example.txt"))
+(def example-data-file (io/resource "examples/day1.txt"))
 
 (def part-2-answer
   (Integer/parseInt

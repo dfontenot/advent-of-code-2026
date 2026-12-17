@@ -1,0 +1,38 @@
+(ns advent-of-code-2026.day3
+  (:gen-class)
+  (:require [clojure.string :as s]))
+
+; modified DFS approach
+; 1. scan left to right, then start on left on next row
+; 2. for each tree encountered push on to the stack of
+; candidates aka the frontier. the position is what's recorded
+; 3. regardless of tree or not, delete from the set of all
+; positions. use to inform when to stop
+;
+; brute force-ish?
+; 1. 1 pass through the entire input recording positions of all trees. record in
+; set.
+; 2. for each tree try to form as many square loops as possible by going
+; clockwise
+; start on the row. use set of trees to determine how many other trees are "in
+; front of"
+; aka higher column than the current tree, then go down, left, then up
+
+; TODO: make this more efficient
+(defn as-graph-nodes
+  [text-data]
+  (let [grid
+        (map-indexed (fn [r line]
+                       (map-indexed (fn [c ch]
+                                      (if (= ch \#)
+                                        (keyword (format "%s-%s" r c))
+                                        nil))
+                                    line))
+                     (s/split-lines text-data)) width (count grid) height (count (first grid)) nodes (set (remove nil? (flatten grid)))] {:width width :height height :nodes nodes}))
+
+(defn dfs
+  [graph-nodes]
+  (loop [frontier (seq graph-nodes)
+         count 0]
+    (if (empty? frontier) count (let [node (first frontier)]))))
+
